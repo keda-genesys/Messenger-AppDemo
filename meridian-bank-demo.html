@@ -20,7 +20,7 @@
 <button class="lab-toggle" id="lab-toggle"><span class="dot" id="dot"></span>Demo tools</button>
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog id="lab" aria-labelledby="lab-title"><div class="dialog-head"><h2 id="lab-title">Web Messenger test tools</h2><button class="x" id="lab-close" aria-label="Close test tools">×</button></div><p class="help" id="sdk-status" role="status">No deployment configured.</p><form class="fields" id="config"><label>Deployment ID<input id="deployment" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" required></label><label>Environment<input id="environment" placeholder="prod-euw1" value="prod-euw1" required autocomplete="off"></label><label>Bootstrap script URL<input id="bootstrap" type="url" value="https://apps.mypurecloud.ie/genesys-bootstrap/genesys.min.js" required></label><div class="help">Copy the three values exactly from your Genesys deployment snippet. The defaults are examples for Ireland; change them for your region. Settings are stored in this browser.</div><button class="btn" type="submit">Save deployment &amp; load Messenger</button><button type="button" class="btn secondary small" id="clear-config">Remove saved deployment &amp; reload</button></form><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><label style="display:block;font-size:13px;font-weight:650"><input type="checkbox" id="auto-context"> Send sample page/intent context on chat button clicks</label><p class="help">Off by default. Sends fictional, non-authenticated attributes via Database.set; actual participant data arrives according to Messenger behavior.</p><div class="lab-actions"><button class="btn small" id="open-sdk">Open</button><button class="btn secondary small" id="close-sdk">Close</button><button class="btn secondary small" id="context-sdk">Set demo context</button></div><div class="lab-log" id="log" aria-live="polite">No SDK events yet.</div><div class="notice">Use a test deployment and an allowed HTTP(S) origin. No real customer information, tokens or credentials should be used here. If you embed a snippet in the source, remove it manually to change that deployment.</div><a class="textlink" href="https://help.genesys.cloud/articles/deploy-messenger/" target="_blank" rel="noopener noreferrer">Deployment documentation ↗</a></dialog>
-<script>
+<script type="text/javascript" charset="utf-8">
 'use strict';
 const $=id=>document.getElementById(id);
 const pages=['home','about','products','use-cases','contact'];
@@ -62,6 +62,30 @@ if(config){$('deployment').value=config.id||'';$('environment').value=config.env
 $('config').addEventListener('submit',e=>{e.preventDefault();if(typeof window.Genesys==='function'&&!config){log('Embedded snippet detected. Remove it in source before using these settings.');return;}const c={id:$('deployment').value.trim(),env:$('environment').value.trim(),url:$('bootstrap').value.trim()};try{validate(c);if(!put(KEY,JSON.stringify(c))){if(typeof window.Genesys==='function')throw Error('Cannot save a new configuration in this browser; reload before switching.');config=c;load(c);log('Configuration is temporary; browser storage unavailable.');return;}location.reload();}catch(err){log(err.message);status(err.message);}});
 $('clear-config').onclick=()=>{del(KEY);location.reload();};
 if(typeof window.Genesys==='function'){attach();log('Embedded snippet detected; saved setup ignored.');}else if(config){load(config);}else{status('No deployment configured. Paste the official snippet in source or enter deployment details below.');}
+
+
+
+  (function (g, e, n, es, ys) {
+    g['_genesysJs'] = e;
+    g[e] = g[e] || function () {
+      (g[e].q = g[e].q || []).push(arguments)
+    };
+    g[e].t = 1 * new Date();
+    g[e].c = es;
+    ys = document.createElement('script'); ys.async = 1; ys.src = n; ys.charset = 'utf-8'; document.head.appendChild(ys);
+  })(window, 'Genesys', 'https://apps.mypurecloud.com/genesys-bootstrap/genesys.min.js', {
+    environment: 'prod',
+    deploymentId: 'b87cc185-8b55-49c1-a339-339fc96bb1f5'
+  });
+
+
+
+
+
+
+
+
+
 </script>
 </body>
 </html>
